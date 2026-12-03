@@ -260,6 +260,8 @@ function mostrarAuth() {
   $('#tabbar').hidden = true;
   $('#authError').hidden = true;
   $('#formAuth').reset();
+  const campoCorreo = $('#aCorreo');
+  if (campoCorreo) campoCorreo.classList.remove('valido', 'invalido');
   setAuthModo('entrar');
   setTimeout(() => { const campo = $('#aCorreo'); if (campo) campo.focus(); }, 60);
 }
@@ -900,7 +902,7 @@ function mostrarErrorAuth(texto) {
 
 function enviarAuth(e) {
   e.preventDefault();
-  const correo = $('#aCorreo').value.trim();
+  const correo = $('#aCorreo').value.trim().toLowerCase();
   const pass = $('#aPass').value;
   const nombre = $('#aNombre').value.trim();
 
@@ -1611,6 +1613,16 @@ function iniciar() {
     $('#btnOjo').setAttribute('aria-label', campo.type === 'password' ? 'Mostrar contraseña' : 'Ocultar contraseña');
   });
   $('#btnInvitado').addEventListener('click', entrarInvitado);
+
+  // Validación en vivo del correo (mismo estilo que la clave)
+  const revisarCorreo = () => {
+    const campo = $('#aCorreo');
+    const valor = campo.value.trim();
+    campo.classList.remove('valido', 'invalido');
+    if (valor) campo.classList.add(emailValido(valor) ? 'valido' : 'invalido');
+  };
+  $('#aCorreo').addEventListener('input', revisarCorreo);
+  $('#aCorreo').addEventListener('blur', revisarCorreo);
 
   // Sesión
   $('#btnUsuario').addEventListener('click', () => {
