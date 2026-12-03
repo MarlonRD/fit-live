@@ -1,0 +1,629 @@
+<!doctype html>
+<html lang="es" data-tema="oscuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark light">
+<meta name="theme-color" content="#080c12">
+<meta name="description" content="Auto Trainer beta: entrena, escanea tu comida y controla tus macros.">
+<title>Auto Trainer · Beta</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23c6f24e'/%3E%3Cpath d='M7 12v8M11 9v14M21 9v14M25 12v8M11 16h10' stroke='%23081018' stroke-width='2.6' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- ============ LOGIN ============ -->
+<div class="auth" id="pantallaAuth">
+  <div class="auth-deco" aria-hidden="true">
+    <span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span>
+  </div>
+  <div class="auth-panel">
+    <div class="marca auth-marca">
+      <span class="marca-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>
+        </svg>
+      </span>
+      <span class="marca-texto">Auto<span>Trainer</span></span>
+      <span class="beta">BETA</span>
+    </div>
+
+    <h1 class="auth-titulo">Entrena y come mejor,<br>en una sola app.</h1>
+    <p class="auth-sub">Escanea tu comida con la cámara, mira tus calorías, macros y qué tan saludable es.</p>
+
+    <div class="auth-tabs" role="tablist" aria-label="Acceso">
+      <button class="auth-tab activo" data-auth="entrar" role="tab" aria-selected="true">Entrar</button>
+      <button class="auth-tab" data-auth="crear" role="tab" aria-selected="false">Crear cuenta</button>
+    </div>
+
+    <form class="auth-form" id="formAuth" novalidate>
+      <div class="campo" id="campoNombre" hidden>
+        <span>Nombre</span>
+        <input type="text" id="aNombre" maxlength="24" placeholder="Tu nombre" autocomplete="name">
+      </div>
+      <div class="campo">
+        <span>Correo</span>
+        <input type="email" id="aCorreo" maxlength="60" placeholder="tucorreo@ejemplo.com" autocomplete="email" inputmode="email" required>
+      </div>
+      <div class="campo">
+        <span>Clave</span>
+        <div class="campo-pass">
+          <input type="password" id="aPass" placeholder="Mínimo 4 caracteres" autocomplete="current-password" required>
+          <button type="button" class="ojo" id="btnOjo" aria-label="Mostrar clave" title="Mostrar clave">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12Z"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="auth-error" id="authError" role="alert" hidden></p>
+      <button class="btn btn-primario btn-bloque" type="submit" id="btnAuth">Entrar</button>
+    </form>
+
+    <div class="auth-sep"><span>o</span></div>
+    <button class="btn btn-fantasma btn-bloque" type="button" id="btnInvitado">Entrar como invitado</button>
+
+    <p class="auth-pie">
+      Beta sin servicios externos: tu correo y tu clave se guardan solo en este dispositivo.
+      No uses una clave real.
+    </p>
+  </div>
+</div>
+
+<!-- ============ ONBOARDING ============ -->
+<div class="onboarding" id="pantallaOnboarding" hidden>
+  <div class="onboard-panel">
+    <div class="marca auth-marca">
+      <span class="marca-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>
+        </svg>
+      </span>
+      <span class="marca-texto">Auto<span>Trainer</span></span>
+      <span class="beta">BETA</span>
+    </div>
+
+    <h1 class="auth-titulo" id="onbTitulo">Cuéntame de ti</h1>
+    <p class="auth-sub" id="onbSub">Con tu peso, estatura y objetivo calculamos tus calorías del día.</p>
+
+    <div class="progreso"><i id="onbBarra" style="width:33%"></i></div>
+
+    <div class="onb-paso activo" data-paso="1">
+      <div class="campos-fila">
+        <div class="campo"><span>Peso (kg)</span><input type="number" id="onbPeso" min="30" max="300" step="0.1" placeholder="78" inputmode="decimal"></div>
+        <div class="campo"><span>Estatura (cm)</span><input type="number" id="onbAltura" min="120" max="230" step="1" placeholder="178" inputmode="numeric"></div>
+      </div>
+      <div class="campos-fila">
+        <div class="campo"><span>Edad</span><input type="number" id="onbEdad" min="10" max="100" step="1" placeholder="22" inputmode="numeric"></div>
+        <div class="campo"><span>Sexo</span>
+          <select id="onbSexo"><option value="m">Hombre</option><option value="f">Mujer</option></select>
+        </div>
+      </div>
+      <p class="suave">Puedes cambiar todo esto después en Mi perfil.</p>
+    </div>
+
+    <div class="onb-paso" data-paso="2">
+      <p class="onb-etq">¿Qué quieres lograr?</p>
+      <div class="opciones" id="onbObjetivos">
+        <button type="button" class="opcion" data-objetivo="bajar">
+          <span class="opcion-ico">🔥</span>
+          <b>Déficit calórico</b>
+          <small>Bajar grasa · −400 kcal</small>
+        </button>
+        <button type="button" class="opcion activo" data-objetivo="mantener">
+          <span class="opcion-ico">⚖️</span>
+          <b>Mantener</b>
+          <small>Recomposición · 0 kcal</small>
+        </button>
+        <button type="button" class="opcion" data-objetivo="subir">
+          <span class="opcion-ico">💪</span>
+          <b>Aumento</b>
+          <small>Ganar músculo · +300 kcal</small>
+        </button>
+      </div>
+      <p class="suave mt-sm" id="onbNota">Elige cómo quieres ajustar tus calorías. El plan de comidas se arma con eso.</p>
+    </div>
+
+    <div class="onb-paso" data-paso="3">
+      <p class="onb-etq">Resumen</p>
+      <div class="plan" id="onbResumen"></div>
+      <p class="suave mt-sm">Al continuar generamos tu plan alimenticio del día. Tarda 10 segundos.</p>
+    </div>
+
+    <div class="fila-botones mt">
+      <button class="btn btn-fantasma" id="onbAtras" hidden>Atrás</button>
+      <button class="btn btn-primario" id="onbSiguiente" style="flex:1">Continuar</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ GENERANDO PLAN ============ -->
+<div class="overlay" id="overlayPlan" hidden>
+  <div class="overlay-panel">
+    <div class="contador" id="contadorPlan">10</div>
+    <p class="overlay-titulo" id="overlayTitulo">Generando tu plan...</p>
+    <p class="suave" id="overlaySub">Ajustando calorías, proteína y carbohidratos</p>
+    <div class="barra mt"><i id="barraPlan" style="width:0%"></i></div>
+  </div>
+</div>
+
+<!-- ============ APP ============ -->
+<div class="shell" id="app" hidden>
+
+  <aside class="sidebar">
+    <div class="marca">
+      <span class="marca-logo" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round">
+          <path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/>
+        </svg>
+      </span>
+      <span class="marca-texto">Auto<span>Trainer</span></span>
+      <span class="beta">BETA</span>
+    </div>
+
+    <nav class="menu" aria-label="Menú principal">
+      <button class="menu-item activo" data-ir="inicio">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg>
+        <span>Inicio</span>
+      </button>
+      <button class="menu-item" data-ir="escanear">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/></svg>
+        <span>Escanear</span>
+      </button>
+      <button class="menu-item" data-ir="entrenar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 7.5v9M17.5 7.5v9M3.5 10v4M20.5 10v4M6.5 12h11"/></svg>
+        <span>Entrenar</span>
+      </button>
+      <button class="menu-item" data-ir="nutricion">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c4.2 0 7-3 7-7.2C19 9 15.5 4 12 3 8.5 4 5 9 5 13.8 5 18 7.8 21 12 21Z"/><path d="M12 21c0-4 0-8 0-11"/></svg>
+        <span>Nutrición</span>
+      </button>
+      <button class="menu-item" data-ir="plan">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4.5h10a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V6A1.5 1.5 0 0 1 7 4.5Z"/><path d="M9 9h6M9 12.5h6M9 16h4"/></svg>
+        <span>Mi plan</span>
+      </button>
+      <button class="menu-item" data-ir="asistente">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3.5 13.8 8l4.7 1.8-4.7 1.8L12 16l-1.8-4.4L5.5 9.8 10.2 8Z"/><path d="M18 15.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/></svg>
+        <span>Asistente IA</span>
+      </button>
+      <button class="menu-item" data-ir="deportes">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="8"/><path d="M12 4v16M4 12h16M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>
+        <span>Deportistas</span>
+      </button>
+      <button class="menu-item" data-ir="perfil">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="8" r="3.6"/><path d="M4.5 20c1.2-3.7 4.1-5.5 7.5-5.5s6.3 1.8 7.5 5.5"/></svg>
+        <span>Mi perfil</span>
+      </button>
+    </nav>
+
+    <p class="sidebar-pie">Prototipo beta · v0.2<br>Estimaciones aproximadas.</p>
+  </aside>
+
+  <div class="contenido">
+    <header class="topbar">
+      <div class="topbar-titulo">
+        <p class="saludo" id="saludo">Hola, atleta</p>
+        <h1 id="tituloVista">Inicio</h1>
+      </div>
+      <div class="topbar-acciones">
+        <button class="btn-tema" id="btnTema" title="Cambiar a modo claro" aria-label="Cambiar tema">
+          <svg class="ico-sol" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4.2"/>
+            <path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/>
+          </svg>
+          <svg class="ico-luna" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">
+            <path d="M20 14.5A8.2 8.2 0 0 1 9.5 4a8.4 8.4 0 1 0 10.5 10.5Z"/>
+          </svg>
+        </button>
+
+        <button class="usuario" id="btnUsuario" aria-haspopup="menu" aria-expanded="false">
+          <span class="avatar" id="avatar">A</span>
+          <span class="usuario-nombre" id="usuarioNombre">atleta</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" width="14" height="14"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+
+        <div class="menu-usuario" id="menuUsuario" role="menu" hidden>
+          <p class="mu-nombre" id="muNombre">atleta</p>
+          <p class="mu-sub" id="muSub">Cuenta beta</p>
+          <button class="mu-item" data-ir="perfil" role="menuitem">Mi perfil</button>
+          <button class="mu-item" data-ir="plan" role="menuitem">Mi plan alimenticio</button>
+          <button class="mu-item" id="btnSalir" role="menuitem">Cerrar sesión</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+
+      <!-- ================= INICIO ================= -->
+      <section class="vista activa" id="vista-inicio">
+
+        <div class="tarjeta aviso-perfil" id="avisoPerfil" hidden>
+          <div>
+            <h2>Completa tu perfil</h2>
+            <p class="suave">Tu peso, estatura y objetivo dejan calcular tus calorías y generar tu plan de comidas.</p>
+          </div>
+          <div class="fila-botones">
+            <button class="btn btn-primario" id="btnOnboarding">Configurar ahora</button>
+            <button class="btn btn-fantasma" id="btnDemo">Cargar demo</button>
+          </div>
+        </div>
+
+        <div class="grid g-principal">
+          <article class="tarjeta tarjeta-calorias">
+            <header class="tarjeta-cab">
+              <h2>Calorías de hoy</h2>
+              <span class="chip-estado" id="chipObjetivo">—</span>
+            </header>
+            <div class="anillo-wrap">
+              <div class="anillo" id="anillo" style="--p:0">
+                <div class="anillo-centro">
+                  <strong id="kcalHoy">0</strong>
+                  <small>de <span id="kcalMeta">0</span> kcal</small>
+                </div>
+              </div>
+              <ul class="leyenda">
+                <li><span class="punto punto-prot"></span>Proteína <b id="gProt">0 g</b></li>
+                <li><span class="punto punto-carb"></span>Carbohidratos <b id="gCarb">0 g</b></li>
+                <li><span class="punto punto-gras"></span>Grasas <b id="gGras">0 g</b></li>
+                <li class="leyenda-restante">Te quedan <b id="kcalRest">0 kcal</b></li>
+              </ul>
+            </div>
+            <div class="barras">
+              <div class="barra-fila"><span>Proteína <b id="txtProt">0/0 g</b></span><div class="barra"><i id="barProt" style="width:0%"></i></div></div>
+              <div class="barra-fila"><span>Carbohidratos <b id="txtCarb">0/0 g</b></span><div class="barra"><i id="barCarb" class="carb" style="width:0%"></i></div></div>
+              <div class="barra-fila"><span>Grasas <b id="txtGras">0/0 g</b></span><div class="barra"><i id="barGras" class="gras" style="width:0%"></i></div></div>
+            </div>
+          </article>
+
+          <div class="grid g-stats">
+            <article class="tarjeta stat">
+              <p class="stat-etq">Peso actual</p>
+              <p class="stat-valor"><span id="statPeso">—</span><small>kg</small></p>
+              <p class="stat-pie" id="statPesoPie">Sin datos</p>
+            </article>
+            <article class="tarjeta stat">
+              <p class="stat-etq">Estatura</p>
+              <p class="stat-valor"><span id="statAltura">—</span><small>cm</small></p>
+              <p class="stat-pie" id="statAlturaPie">Sin datos</p>
+            </article>
+            <article class="tarjeta stat">
+              <p class="stat-etq">IMC</p>
+              <p class="stat-valor"><span id="statImc">—</span></p>
+              <p class="stat-pie" id="statImcPie">Sin datos</p>
+            </article>
+            <article class="tarjeta stat">
+              <p class="stat-etq">Gasto diario</p>
+              <p class="stat-valor"><span id="statTdee">—</span><small>kcal</small></p>
+              <p class="stat-pie" id="statTdeePie">Sin datos</p>
+            </article>
+          </div>
+        </div>
+
+        <div class="grid g-acciones">
+          <button class="accion" data-ir="escanear">
+            <span class="accion-ico">📷</span>
+            <span><b>Escanear comida</b><small>Apunta la cámara al plato</small></span>
+          </button>
+          <button class="accion" data-ir="entrenar">
+            <span class="accion-ico">🏋️</span>
+            <span><b>Empezar rutina</b><small>Tu menú de gym de hoy</small></span>
+          </button>
+          <button class="accion" data-ir="nutricion">
+            <span class="accion-ico">🥗</span>
+            <span><b>Ver macros</b><small>Proteína, carbo y grasas</small></span>
+          </button>
+          <button class="accion" data-ir="plan">
+            <span class="accion-ico">🍽️</span>
+            <span><b>Mi plan de comidas</b><small>Generado en 10 segundos</small></span>
+          </button>
+          <button class="accion" data-ir="asistente">
+            <span class="accion-ico">🤖</span>
+            <span><b>Asistente IA</b><small>Te arma la rutina</small></span>
+          </button>
+          <button class="accion" data-ir="deportes">
+            <span class="accion-ico">⚽</span>
+            <span><b>Modo deportista</b><small>Plan para tu deporte</small></span>
+          </button>
+        </div>
+
+        <article class="tarjeta">
+          <header class="tarjeta-cab">
+            <h2>Últimos escaneos</h2>
+            <button class="btn btn-mini" data-ir="nutricion">Ver todo</button>
+          </header>
+          <ul class="lista-comidas" id="ultimosEscaneos"></ul>
+        </article>
+      </section>
+
+      <!-- ================= ESCANEAR ================= -->
+      <section class="vista" id="vista-escanear">
+        <div class="grid g-escaner">
+          <article class="tarjeta">
+            <header class="tarjeta-cab">
+              <h2>Escáner de comida <span class="tag-beta">beta</span></h2>
+            </header>
+            <div class="escenario" id="escenario">
+              <video id="video" playsinline muted hidden></video>
+              <img id="foto" alt="Foto de la comida escaneada" hidden>
+              <div class="escenario-vacio" id="escenarioVacio">
+                <span class="escenario-ico">🍽️</span>
+                <p>Coloca el plato dentro del marco y pulsa escanear.</p>
+              </div>
+              <div class="marco-diana" aria-hidden="true">
+                <span class="esquina e1"></span><span class="esquina e2"></span>
+                <span class="esquina e3"></span><span class="esquina e4"></span>
+              </div>
+              <div class="linea-escaneo" id="lineaEscaneo" hidden></div>
+            </div>
+
+            <div class="fila-botones mt">
+              <button class="btn btn-primario" id="btnAbrir">Abrir cámara</button>
+              <button class="btn btn-primario" id="btnFoto" hidden>Escanear foto</button>
+              <label class="btn btn-fantasma" id="lblSubir">
+                Subir foto
+                <input type="file" id="inputArchivo" accept="image/*" capture="environment" hidden>
+              </label>
+              <button class="btn btn-fantasma" id="btnCerrarCam" hidden>Cerrar cámara</button>
+            </div>
+            <p class="aviso suave" id="avisoCamara" hidden></p>
+            <p class="suave mt-sm">El análisis usa el color y la cobertura del plato: es aproximado. Siempre puedes corregir el alimento y la porción antes de guardar.</p>
+          </article>
+
+          <article class="tarjeta" id="tarjetaResultado" hidden>
+            <header class="tarjeta-cab">
+              <h2>Resultado</h2>
+              <span class="chip-estado" id="chipConfianza">—</span>
+            </header>
+
+            <div class="resultado-kcal">
+              <p class="etq">Calorías estimadas</p>
+              <p class="kcal-grande"><span id="resKcal">0</span><small>kcal</small></p>
+              <p class="suave" id="resPorcion">— g</p>
+            </div>
+
+            <div class="campo">
+              <span>Alimento detectado</span>
+              <select id="resAlimento"></select>
+            </div>
+
+            <div class="chips" id="resSugerencias"></div>
+
+            <div class="campo">
+              <span>Porción: <b id="resGramosTxt">150 g</b> <em class="tope" id="resTope">máx. 500 g</em></span>
+              <input type="range" id="resGramos" min="30" max="500" step="10" value="150">
+            </div>
+
+            <div class="macro-cajas">
+              <div class="macro-caja"><span>Proteína</span><b id="resProt">0 g</b></div>
+              <div class="macro-caja carb"><span>Carbohidratos</span><b id="resCarb">0 g</b></div>
+              <div class="macro-caja gras"><span>Grasas</span><b id="resGras">0 g</b></div>
+            </div>
+
+            <div class="salud">
+              <div class="salud-cab">
+                <span>¿Qué tan saludable es?</span>
+                <b><span id="resSalud">0</span>/10</b>
+              </div>
+              <div class="barra salud-barra"><i id="resSaludBar" style="width:0%"></i></div>
+              <p class="suave mt-sm" id="resSaludTxt">—</p>
+            </div>
+
+            <button class="btn btn-primario btn-bloque mt" id="btnAgregar">Añadir al día</button>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= ENTRENAR ================= -->
+      <section class="vista" id="vista-entrenar">
+        <article class="tarjeta">
+          <header class="tarjeta-cab">
+            <h2>Menú de entrenamiento</h2>
+            <span class="chip-estado">Elige tu día</span>
+          </header>
+          <div class="chips rutinas" id="listaRutinas"></div>
+        </article>
+
+        <article class="tarjeta mt" id="tarjetaSesion" hidden>
+          <header class="tarjeta-cab">
+            <div>
+              <h2 id="sesionTitulo">Rutina</h2>
+              <p class="suave" id="sesionSub">0 de 0 ejercicios</p>
+            </div>
+            <div class="temporizador" id="temporizador" hidden>
+              <span id="tempTxt">60</span><small>s descanso</small>
+            </div>
+          </header>
+          <div class="barra mt-sm"><i id="barSesion" style="width:0%"></i></div>
+          <ul class="lista-ejercicios" id="listaEjercicios"></ul>
+          <div class="fila-botones mt">
+            <button class="btn btn-primario" id="btnTerminar">Terminar sesión</button>
+            <button class="btn btn-fantasma" id="btnDescanso">Descanso 60 s</button>
+            <button class="btn btn-fantasma" data-ir="asistente">Pedir consejo a la IA</button>
+          </div>
+        </article>
+
+        <p class="suave mt" id="historialTexto">Aún no has completado sesiones.</p>
+      </section>
+
+      <!-- ================= NUTRICIÓN ================= -->
+      <section class="vista" id="vista-nutricion">
+        <div class="grid g-nutri">
+          <article class="tarjeta">
+            <header class="tarjeta-cab"><h2>Resumen del día</h2><span class="chip-estado" id="chipDia">Hoy</span></header>
+            <div class="macro-cajas">
+              <div class="macro-caja"><span>Calorías</span><b id="nutKcal">0</b><small id="nutKcalMeta">/ 0</small></div>
+              <div class="macro-caja"><span>Proteína</span><b id="nutProt">0 g</b></div>
+              <div class="macro-caja carb"><span>Carbo</span><b id="nutCarb">0 g</b></div>
+              <div class="macro-caja gras"><span>Grasas</span><b id="nutGras">0 g</b></div>
+            </div>
+            <div class="salud">
+              <div class="salud-cab"><span>Calidad de tu día</span><b><span id="nutSalud">0</span>/10</b></div>
+              <div class="barra salud-barra"><i id="nutSaludBar" style="width:0%"></i></div>
+              <p class="suave mt-sm" id="nutSaludTxt">Añade comidas para ver tu puntuación.</p>
+            </div>
+          </article>
+
+          <article class="tarjeta">
+            <header class="tarjeta-cab"><h2>Añadir manual</h2></header>
+            <div class="campo"><span>Alimento</span><select id="manualAlimento"></select></div>
+            <div class="campo"><span>Cantidad (g): <b id="manualGramosTxt">150</b> <em class="tope" id="manualTope">máx. 500 g</em></span>
+              <input type="range" id="manualGramos" min="30" max="500" step="10" value="150">
+            </div>
+            <button class="btn btn-primario btn-bloque" id="btnManual">Añadir al día</button>
+            <p class="suave mt-sm" id="topeDiaTxt">—</p>
+          </article>
+        </div>
+
+        <article class="tarjeta mt">
+          <header class="tarjeta-cab"><h2>Comidas de hoy</h2><span class="chip-estado" id="chipComidas">0</span></header>
+          <ul class="lista-comidas" id="listaHoy"></ul>
+        </article>
+      </section>
+
+      <!-- ================= PLAN ================= -->
+      <section class="vista" id="vista-plan">
+        <article class="tarjeta">
+          <header class="tarjeta-cab">
+            <h2>Plan alimenticio de hoy</h2>
+            <span class="chip-estado" id="chipPlan">Sin generar</span>
+          </header>
+          <p class="suave" id="planResumen">Genera un plan ajustado a tus calorías y macros.</p>
+          <div class="fila-botones mt">
+            <button class="btn btn-primario" id="btnGenerarPlan">Generar plan (10 s)</button>
+          </div>
+          <div class="plan-lista mt" id="planLista"></div>
+        </article>
+      </section>
+
+      <!-- ================= ASISTENTE ================= -->
+      <section class="vista" id="vista-asistente">
+        <article class="tarjeta chat">
+          <header class="tarjeta-cab">
+            <h2>Asistente Auto Trainer <span class="tag-beta">local</span></h2>
+            <button class="btn btn-mini" id="btnLimpiarChat">Limpiar</button>
+          </header>
+          <div class="chat-mensajes" id="chatMensajes"></div>
+          <div class="chips mt-sm" id="chatSugerencias"></div>
+          <form class="chat-form" id="chatForm">
+            <input type="text" id="chatInput" maxlength="120" placeholder="Pregúntame por tu rutina, comida o macros..." autocomplete="off">
+            <button class="btn btn-primario" type="submit">Enviar</button>
+          </form>
+          <p class="suave mt-sm">Asistente de reglas: usa tus datos guardados. No es un modelo de lenguaje externo ni consejo médico.</p>
+        </article>
+      </section>
+
+      <!-- ================= DEPORTES ================= -->
+      <section class="vista" id="vista-deportes">
+        <article class="tarjeta">
+          <header class="tarjeta-cab">
+            <h2>Modo deportista</h2>
+            <span class="chip-estado">Rutina + comida por deporte</span>
+          </header>
+          <div class="chips" id="listaDeportes"></div>
+          <p class="suave mt-sm">Elige tu deporte y te damos el entrenamiento y la comida de antes, durante y después.</p>
+        </article>
+
+        <article class="tarjeta mt" id="tarjetaDeporte" hidden>
+          <header class="tarjeta-cab">
+            <div>
+              <h2 id="deporteNombre">Deporte</h2>
+              <p class="suave" id="deporteSub">—</p>
+            </div>
+            <span class="chip-estado" id="deporteDemanda">—</span>
+          </header>
+
+          <div class="lista-ejercicios" id="deporteEntreno"></div>
+
+          <div class="deporte-comidas" id="deporteComidas"></div>
+
+          <p class="suave mt-sm" id="deporteTip">—</p>
+
+          <div class="fila-botones mt">
+            <button class="btn btn-primario" id="btnCargarDeporte">Usar esta rutina</button>
+            <button class="btn btn-fantasma" id="btnComidaDeporte">Añadir comida de partido</button>
+          </div>
+        </article>
+      </section>
+
+      <!-- ================= PERFIL ================= -->
+      <section class="vista" id="vista-perfil">
+        <div class="grid g-perfil">
+          <article class="tarjeta">
+            <header class="tarjeta-cab">
+              <h2>Mis datos</h2>
+              <span class="tag-beta">base del cálculo</span>
+            </header>
+            <form id="formPerfil" class="form">
+              <div class="campo"><span>Nombre</span><input type="text" id="fNombre" maxlength="24" placeholder="Tu nombre"></div>
+              <div class="campos-fila">
+                <div class="campo"><span>Edad</span><input type="number" id="fEdad" min="10" max="100" step="1" placeholder="25"></div>
+                <div class="campo"><span>Sexo</span>
+                  <select id="fSexo"><option value="m">Hombre</option><option value="f">Mujer</option></select>
+                </div>
+              </div>
+              <div class="campos-fila">
+                <div class="campo"><span>Peso (kg)</span><input type="number" id="fPeso" min="30" max="300" step="0.1" placeholder="75"></div>
+                <div class="campo"><span>Estatura (cm)</span><input type="number" id="fAltura" min="120" max="230" step="1" placeholder="175"></div>
+              </div>
+              <div class="campo"><span>Actividad</span>
+                <select id="fActividad">
+                  <option value="1.2">Sedentario (sin ejercicio)</option>
+                  <option value="1.375">Ligero (1-2 días)</option>
+                  <option value="1.55" selected>Moderado (3-4 días)</option>
+                  <option value="1.725">Alto (5-6 días)</option>
+                  <option value="1.9">Atleta (2 veces al día)</option>
+                </select>
+              </div>
+              <div class="campo"><span>Objetivo de alimentación</span>
+                <select id="fObjetivo">
+                  <option value="bajar">Déficit calórico (−400 kcal)</option>
+                  <option value="mantener" selected>Mantener</option>
+                  <option value="subir">Aumento (+300 kcal)</option>
+                </select>
+              </div>
+              <button class="btn btn-primario btn-bloque" type="submit">Guardar y recalcular</button>
+            </form>
+          </article>
+
+          <article class="tarjeta">
+            <header class="tarjeta-cab"><h2>Tu plan</h2></header>
+            <div class="plan" id="planPerfil">
+              <p class="suave">Completa tus datos para ver tu plan.</p>
+            </div>
+            <div class="tarjeta-cuenta mt">
+              <p class="suave">Sesión iniciada como <b id="cuentaNombre">—</b></p>
+              <button class="btn btn-fantasma btn-bloque mt-sm" id="btnSalir2">Cerrar sesión</button>
+            </div>
+            <button class="btn btn-peligro btn-bloque mt" id="btnBorrar">Borrar todos mis datos</button>
+          </article>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- ===== Barra inferior (móvil) ===== -->
+<nav class="tabbar" id="tabbar" aria-label="Menú inferior" hidden>
+  <button class="tab activo" data-ir="inicio" aria-label="Inicio">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 11.5 12 4l8 7.5"/><path d="M6.5 10.5V20h11v-9.5"/></svg><span>Inicio</span>
+  </button>
+  <button class="tab" data-ir="escanear" aria-label="Escanear">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8V5.5A1.5 1.5 0 0 1 5.5 4H8M16 4h2.5A1.5 1.5 0 0 1 20 5.5V8M20 16v2.5a1.5 1.5 0 0 1-1.5 1.5H16M8 20H5.5A1.5 1.5 0 0 1 4 18.5V16"/><circle cx="12" cy="12" r="3.2"/></svg><span>Escanear</span>
+  </button>
+  <button class="tab" data-ir="entrenar" aria-label="Entrenar">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6.5 7.5v9M17.5 7.5v9M3.5 10v4M20.5 10v4M6.5 12h11"/></svg><span>Gym</span>
+  </button>
+  <button class="tab" data-ir="nutricion" aria-label="Nutrición">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21c4.2 0 7-3 7-7.2C19 9 15.5 4 12 3 8.5 4 5 9 5 13.8 5 18 7.8 21 12 21Z"/><path d="M12 21c0-4 0-8 0-11"/></svg><span>Nutrición</span>
+  </button>
+  <button class="tab" data-ir="plan" aria-label="Plan">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 4.5h10a1.5 1.5 0 0 1 1.5 1.5v13a1.5 1.5 0 0 1-1.5 1.5H7A1.5 1.5 0 0 1 5.5 19V6A1.5 1.5 0 0 1 7 4.5Z"/><path d="M9 9h6M9 12.5h6M9 16h4"/></svg><span>Plan</span>
+  </button>
+</nav>
+
+<button class="fab" id="fabIA" aria-label="Abrir asistente IA" title="Asistente IA">🤖</button>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
