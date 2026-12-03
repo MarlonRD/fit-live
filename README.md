@@ -38,8 +38,13 @@ Solo vive mientras la ventana esté abierta (el subdominio cambia cada vez) y ne
 ### b) URL fija (permanente) — para entregar la beta
 Es una app 100 % estática:
 
-1. **Netlify Drop**: entra en `app.netlify.com/drop` y arrastra **esta carpeta completa**. Te da un `https://algo.netlify.app` fijo.
-2. **GitHub Pages**: sube la carpeta a un repositorio y activa Pages en *Settings → Pages*.
+1. **GitHub Pages (recomendado, incluido)**: doble clic en **`desplegar-github.bat`**.
+   - Pide tu usuario de GitHub y un **token** con permiso `repo` (se crea en `github.com/settings/tokens`).
+   - El script crea el repositorio `auto-trainer-beta`, sube la beta, activa Pages y te imprime la URL pública:
+     `https://TU-USUARIO.github.io/auto-trainer-beta/`
+   - Tarda 1-2 minutos en activarse. El token no sale de tu PC.
+   - También puedes hacerlo a mano: crea el repositorio, arrastra los archivos y activa *Settings → Pages → main / (root)*.
+2. **Netlify Drop**: entra en `app.netlify.com/drop` y arrastra **esta carpeta completa**. Te da un `https://algo.netlify.app` fijo.
 
 > Usa una sola opción a la vez: `iniciar.bat` y `publicar.bat` comparten el puerto 8080.
 
