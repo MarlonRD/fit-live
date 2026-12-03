@@ -1,5 +1,8 @@
 # Fit Live · Beta v0.2
 
+**App en vivo (cualquier PC o móvil):** https://marlonrd.github.io/fit-live/
+**Demo con datos cargados:** https://marlonrd.github.io/fit-live/?demo=1
+
 Prototipo todo-en-uno de **gimnasio + nutrición**: perfil corporal, escáner de comida con la cámara, calorías, macros, nota de salud (1-10), plan alimenticio generado en 10 segundos, asistente IA, modo deportista, login con correo y modo claro/oscuro con sol y luna.
 
 > Es una **beta**: las estimaciones son aproximadas y los datos viven en el navegador de cada dispositivo (no hay servidor de cuentas).
