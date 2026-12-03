@@ -1,11 +1,11 @@
-# Auto Trainer - despliegue en GitHub Pages
+# Fit Live - despliegue en GitHub Pages
 # Crea el repositorio, sube la beta y activa la URL publica.
 # El token NUNCA sale de este PC: se pide aqui y se usa una sola vez.
 # Archivo en ASCII a proposito (Windows PowerShell 5.1).
 
 param(
   [string]$Usuario = "",
-  [string]$Repo = "auto-trainer-beta",
+  [string]$Repo = "fit-live",
   [string]$Token = ""
 )
 
@@ -17,7 +17,7 @@ Set-Location $raiz
 
 Write-Host ""
 Write-Host "  ===============================================" -ForegroundColor DarkGray
-Write-Host "   AUTO TRAINER - subir a GitHub Pages" -ForegroundColor Green
+Write-Host "   FIT LIVE - subir a GitHub Pages" -ForegroundColor Green
 Write-Host "  ===============================================" -ForegroundColor DarkGray
 Write-Host ""
 
@@ -38,7 +38,7 @@ if (-not $Token) { Write-Host "  Sin token no puedo continuar." -ForegroundColor
 
 $cabeceras = @{
   Authorization = "Bearer $Token"
-  "User-Agent"  = "AutoTrainerBeta"
+  "User-Agent"  = "FitLiveBeta"
   Accept        = "application/vnd.github+json"
 }
 
@@ -62,7 +62,7 @@ try { Invoke-RestMethod -Uri "https://api.github.com/repos/$Usuario/$Repo" -Head
 catch { $existe = $false }
 
 if (-not $existe) {
-  $cuerpo = @{ name = $Repo; description = "Auto Trainer beta - gym y nutricion"; private = $false } | ConvertTo-Json
+  $cuerpo = @{ name = $Repo; description = "Fit Live beta - gym y nutricion"; private = $false } | ConvertTo-Json
   Invoke-RestMethod -Uri "https://api.github.com/user/repos" -Headers $cabeceras -Method Post -Body $cuerpo -ContentType "application/json" | Out-Null
   Write-Host "  Repositorio '$Repo' creado." -ForegroundColor Green
   Start-Sleep -Seconds 2
@@ -79,7 +79,7 @@ if (-not (Test-Path (Join-Path $raiz ".git"))) {
 Set-Content -Path (Join-Path $raiz ".nojekyll") -Value "" -Encoding ASCII -NoNewline
 
 git add -A
-git -c user.name="Auto Trainer" -c user.email="beta@autotrainer.local" commit -m "Auto Trainer beta v0.2" 2>$null | Out-Null
+git -c user.name="Fit Live" -c user.email="beta@fitlive.local" commit -m "Fit Live beta v0.2" 2>$null | Out-Null
 
 $urlPush = "https://${Usuario}:$Token@github.com/$Usuario/$Repo.git"
 git -c http.sslBackend=openssl -c credential.helper= push $urlPush main --force

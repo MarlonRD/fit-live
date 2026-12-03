@@ -1,4 +1,4 @@
-# Auto Trainer - servidor local para la beta
+# Fit Live - servidor local para la beta
 # Sirve esta carpeta por HTTP para abrirla en el PC y en el movil (misma Wi-Fi).
 # Nota: archivo en ASCII a proposito (Windows PowerShell 5.1 lee los .ps1 como ANSI).
 
@@ -64,7 +64,7 @@ if (-not $escucha) {
 $ip = Obtener-IpLocal
 Write-Host ""
 Write-Host "  ===============================================" -ForegroundColor DarkGray
-Write-Host "   AUTO TRAINER - BETA - servidor local" -ForegroundColor Green
+Write-Host "   FIT LIVE - BETA - servidor local" -ForegroundColor Green
 Write-Host "  ===============================================" -ForegroundColor DarkGray
 Write-Host ""
 Write-Host "   En este PC   :  http://localhost:$puertoFinal" -ForegroundColor Cyan

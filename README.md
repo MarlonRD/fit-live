@@ -1,4 +1,4 @@
-# Auto Trainer · Beta v0.2
+# Fit Live · Beta v0.2
 
 Prototipo todo-en-uno de **gimnasio + nutrición**: perfil corporal, escáner de comida con la cámara, calorías, macros, nota de salud (1-10), plan alimenticio generado en 10 segundos, asistente IA, modo deportista, login con correo y modo claro/oscuro con sol y luna.
 
@@ -40,8 +40,8 @@ Es una app 100 % estática:
 
 1. **GitHub Pages (recomendado, incluido)**: doble clic en **`desplegar-github.bat`**.
    - Pide tu usuario de GitHub y un **token** con permiso `repo` (se crea en `github.com/settings/tokens`).
-   - El script crea el repositorio `auto-trainer-beta`, sube la beta, activa Pages y te imprime la URL pública:
-     `https://TU-USUARIO.github.io/auto-trainer-beta/`
+   - El script crea el repositorio `fit-live`, sube la beta, activa Pages y te imprime la URL pública:
+     `https://TU-USUARIO.github.io/fit-live/`
    - Tarda 1-2 minutos en activarse. El token no sale de tu PC.
    - También puedes hacerlo a mano: crea el repositorio, arrastra los archivos y activa *Settings → Pages → main / (root)*.
 2. **Netlify Drop**: entra en `app.netlify.com/drop` y arrastra **esta carpeta completa**. Te da un `https://algo.netlify.app` fijo.
@@ -80,7 +80,7 @@ También puedes configurarlo después desde **Mi perfil** o con el botón "Confi
 | **Perfil** | Edad, sexo, peso, estatura, actividad y objetivo → IMC, metabolismo basal, calorías y macros. |
 | **Tema** | Sol/luna para claro y oscuro; se recuerda en el dispositivo. |
 
-Demo rápida sin registrarte: `http://localhost:8080/?demo=1` (cuenta `demo@autotrainer.app` / `demo1234` con perfil, plan y rutina).
+Demo rápida sin registrarte: `http://localhost:8080/?demo=1` (cuenta `demo@fitlive.app` / `demo1234` con perfil, plan y rutina).
 
 ---
 

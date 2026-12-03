@@ -1,14 +1,14 @@
 @echo off
-title Auto Trainer - URL publica
+title Fit Live - URL publica
 cd /d "%~dp0"
 
 echo.
 echo   ==========================================================
-echo    AUTO TRAINER - BETA - URL PUBLICA
+echo    FIT LIVE - BETA - URL PUBLICA
 echo   ==========================================================
 echo.
 
-start "Auto Trainer servidor" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0servidor.ps1" -Puerto 8080
+start "Fit Live servidor" powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0servidor.ps1" -Puerto 8080
 timeout /t 3 /nobreak >nul
 
 echo   Creando el tunel publico (necesitas internet)...

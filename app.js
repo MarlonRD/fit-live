@@ -1,7 +1,7 @@
 'use strict';
 
 /* =========================================================
-   Auto Trainer · beta
+   Fit Live · beta
    Prototipo: perfil corporal, escáner de comida, macros,
    rutinas de gym y modo claro/oscuro. Datos locales.
    ========================================================= */
@@ -1578,9 +1578,9 @@ function cargarDemo() {
 /* ---------- Demo rápida (URL ?demo=1) ---------- */
 function entrarDemo() {
   const lista = cuentas();
-  let cuenta = lista.find((c) => c.email === 'demo@autotrainer.app');
+  let cuenta = lista.find((c) => c.email === 'demo@fitlive.app');
   if (!cuenta) {
-    const r = crearCuenta('Marlon', 'demo@autotrainer.app', 'demo1234');
+    const r = crearCuenta('Marlon', 'demo@fitlive.app', 'demo1234');
     cuenta = r.cuenta;
   }
   sesion = { id: cuenta.id, nombre: cuenta.nombre, email: cuenta.email, invitado: false };

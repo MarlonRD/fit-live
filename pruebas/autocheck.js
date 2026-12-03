@@ -1,4 +1,4 @@
-/* Auto Trainer · autochequeo de la beta
+/* Fit Live · autochequeo de la beta
    Ejecuta:  node pruebas/autocheck.js
    Verifica cálculos, login con correo, topes de comida, plan alimenticio,
    asistente y la heurística de color del escáner. */
